@@ -1,1 +1,0 @@
-## Module "ShizuConfigs" have Russian language. So, I'm gonna add English translation tommorow or later
