@@ -1,1 +1,0 @@
-I fixed Samsung devices supporting of ADB Modules
