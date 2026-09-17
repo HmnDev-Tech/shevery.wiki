@@ -10,6 +10,8 @@
 - [[Dhizuku|Dhizuku]]
 - [[Shizuku Connectors|Connectors]]
 - [[Settings & Laboratory|Settings]]
+- [[Tasker Plugin|Tasker-Plugin]]
+- [[Intents]]
 - [[App authorization|App-authorization]]
 
 ### ADB modules
