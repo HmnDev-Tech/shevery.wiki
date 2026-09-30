@@ -9,8 +9,8 @@
 - [[Commandium AI|Commandium]]
 - [[Dhizuku|Dhizuku]]
 - [[Shizuku Connectors|Connectors]]
-- [[Settings & Laboratory|Settings]]
-- [[Tasker Plugin|Tasker-Plugin]]
+- [[Settings]]
+- [[Tasker & MacroDroid Automation|Tasker-Plugin]]
 - [[Intents]]
 - [[App authorization|App-authorization]]
 

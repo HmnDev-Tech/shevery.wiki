@@ -1,11 +1,11 @@
 # Dhizuku
 
-**Dhizuku mode** (experimental, under **Laboratory**) bridges Shevery with [Dhizuku](https://github.com/iamr0s/Dhizuku), which holds Device Owner on the device. Device Owner can toggle ADB on/off programmatically — so wireless debugging survives where it normally wouldn't.
+**Dhizuku mode** (experimental, under **Settings → Application**) bridges Shevery with [Dhizuku](https://github.com/iamr0s/Dhizuku), which holds Device Owner on the device. Device Owner can toggle ADB on/off programmatically — so wireless debugging survives where it normally wouldn't.
 
 ## How to enable
 1. Start Shevery **first** via PC/OTG or wireless debugging.
 2. Then start Dhizuku (do *not* start Shevery through Dhizuku first).
-3. In Shevery: **Laboratory → Dhizuku mode** → accept the warning dialog.
+3. In Shevery: **Settings → Application → Dhizuku Mode** → accept the warning dialog.
 
 ## What it does technically
 The Dhizuku bridge service (`DhizukuService`):

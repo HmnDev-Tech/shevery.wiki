@@ -29,7 +29,7 @@ Classic Shizuku path, unchanged:
 4. Optional **TCP-5555 mode**: switches the daemon to port 5555 for tools that expect classic ADB-over-network.
 
 ### Start via Dhizuku (experimental)
-For devices where Dhizuku holds Device Owner. Enable it under **Laboratory → Dhizuku mode** first (details: [[Dhizuku]]), then start Shevery normally — Dhizuku keeps ADB alive for it.
+For devices where Dhizuku holds Device Owner. Enable it under **Settings → Application → Dhizuku Mode** first (details: [[Dhizuku]]), then start Shevery normally — Dhizuku keeps ADB alive for it.
 
 > Do not start Shevery *through* Dhizuku first: start Shevery via PC/OTG or wireless debugging, then start Dhizuku.
 

@@ -41,6 +41,6 @@ Expected for normal apps — use a bypass library (e.g. AndroidHiddenApiBypass).
 Start a transparent activity once to trigger delivery.
 
 ## Still stuck?
-- Turn on **verbose logging** (Laboratory), reproduce, attach logs.
+- Turn on **verbose logging** (Settings → Extras), reproduce, attach logs.
 - Open an issue with device model, Android version, start method and logs. The [[README-Copilot workflow|https://github.com/HmnDev-Tech/shevery/blob/dev/.github/workflows/copilot-auto.yml]] assigns Copilot to triage it.
 - Telegram: https://t.me/hmndevtech

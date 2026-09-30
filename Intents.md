@@ -11,7 +11,7 @@ Receiver: `moe.shizuku.manager.receiver.SheveryControlReceiver` (`exported=false
 | `moe.shizuku.manager.action.START_SERVER` | Clears the user-stop request; if last launch mode was ADB, enqueues `AdbStartWorker` and refreshes the notification; calls `WatchdogManager.attemptRestart()` |
 | `moe.shizuku.manager.action.STOP_SERVER` | `goAsync()` + `WatchdogManager.stopServerAndWait(userInitiated=true)`, then refreshes the notification |
 
-Because the receiver is **not exported**, only Shevery itself (notification buttons, `AdbStartWorker`, and the bundled [[Tasker Plugin|Tasker-Plugin]]) can send these. Third-party apps: use the Tasker plugin instead of crafting these broadcasts.
+Because the receiver is **not exported**, only Shevery itself (notification buttons, `AdbStartWorker`, and the bundled [[Tasker Plugin|Tasker-Plugin]]) can send these. Third-party apps: use the public automation actions below instead of crafting these broadcasts.
 
 ```kotlin
 // inside Shevery (same UID) — explicit + package-scoped
@@ -25,7 +25,30 @@ val intent = Intent("moe.shizuku.manager.action.START_SERVER").apply {
 context.sendBroadcast(intent)
 ```
 
-> `adb shell am broadcast` with these actions will **not** work from the shell because the receiver is not exported — this is intentional, so random apps can't toggle your server.
+> `adb shell am broadcast` with these internal actions will **not** work from the shell because `SheveryControlReceiver` is not exported. For shell/ADB or third-party automation, use the public broadcast actions below.
+
+## Public automation control (Tasker, MacroDroid, ADB)
+
+Receiver: `com.hamondev.shevery.tasker.PluginReceiver` (`exported=true`).
+
+| Action | Effect |
+|---|---|
+| `com.hamondev.shevery.action.START_SERVER` | Starts Shevery server (clears stop flag, wakes watchdog) |
+| `com.hamondev.shevery.action.STOP_SERVER` | Gracefully stops the server |
+| `com.hamondev.shevery.action.RESTART_SERVER` | Restarts server with graceful binder death monitor |
+| `com.hamondev.shevery.action.TOGGLE_SERVER` | Toggles server (stops if alive, starts if stopped) |
+
+Example shell usage:
+
+```bash
+adb shell am broadcast -a com.hamondev.shevery.action.START_SERVER -p com.hamondev.shevery -e auth <token>
+```
+
+> **Requirement**: third-party automation broadcasts and the Tasker plugin require **Shevery Connectors** to be enabled in **Settings → Automation** (`shizuku_connector_enabled`). With connectors off, every incoming action is rejected before it reaches the server.
+
+> **Authentication token**: direct broadcasts must carry the secret auth token as the `auth` extra (`-e auth <token>`). The token lives in **Settings → Automation → Extras (Auth Token)** and in the Home screen **View intents** sheet. A missing or wrong token is rejected with `RESULT_CANCELED`.
+
+Detailed guide: [[Tasker & MacroDroid Automation Guide|Tasker-Plugin]].
 
 ## App update status (internal)
 
@@ -73,11 +96,9 @@ adb shell am start -a com.hamondev.shevery.action.ACCESSIBILITY_MANAGER
 
 # legacy permission request (reproduces the API dialog path)
 adb shell am start -a com.hamondev.shevery.intent.action.REQUEST_PERMISSION
+
+# start the server from Termux / a PC shell (needs connectors + auth token)
+adb shell am broadcast -a com.hamondev.shevery.action.START_SERVER -p com.hamondev.shevery -e auth <token>
 ```
 
-```kotlin
-// Tasker/LLama-style automation: prefer the plugin over raw broadcasts,
-// but the Locale bundle contract is documented in [[Tasker Plugin|Tasker-Plugin]]
-```
-
-Source of truth: `manager/src/main/AndroidManifest.xml`, `manager/.../receiver/SheveryControlReceiver.kt`, `tasker/.../PluginContract.kt`.
+Source of truth: `manager/src/main/AndroidManifest.xml`, `manager/.../receiver/SheveryControlReceiver.kt`, `tasker/.../PluginContract.kt`, `tasker/.../PluginReceiver.kt`. Repo mirrors of this page: `docs/intents.md`.

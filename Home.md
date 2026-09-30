@@ -19,9 +19,9 @@ Welcome to the detailed documentation of **Shevery** — a fork of [Shizuku](htt
 - [[Comput terminal|Comput]] — shell/ADB console, history, presets, macros, Gemini explanations
 - [[Commandium AI|Commandium]] — AI command generation, providers, models
 - [[Dhizuku|Dhizuku]] — starting via Device Owner
-- [[Shizuku Connectors|Connectors]] — starting the server from third-party activators
-- [[Settings & Laboratory|Settings]] — all settings groups, Watchdog, backup, TCP-5555
-- [[Tasker Plugin|Tasker-Plugin]] — start/stop/restart/toggle actions, running condition
+- [[Shizuku Connectors|Connectors]] — starting the server from third-party activators, gates every automation action
+- [[Settings]] — hub sections: startup, Security, Device Owner, Modules, Updates, Automation, backups
+- [[Tasker & MacroDroid Automation|Tasker-Plugin]] — Locale plugin, direct broadcast intents, auth token
 - [[Intents|Intents]] — control broadcasts, permission/binder actions, shortcuts
 - [[App authorization|App-authorization]] — permissions for third-party apps
 
